@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Cotización de Impresoras</title>
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+background: linear-gradient(135deg,#3a7bd5,#00d2ff);
+margin:0;
+padding:30px;
+}
+
+h1{
+text-align:center;
+color:white;
+margin-bottom:40px;
+}
+
+/* CONTENEDOR TARJETAS */
+
+.contenedor{
+display:flex;
+justify-content:center;
+gap:30px;
+flex-wrap:wrap;
+}
+
+/* TARJETAS */
+
+.tarjeta{
+background:white;
+width:270px;
+padding:20px;
+border-radius:15px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+text-align:center;
+transition:0.3s;
+}
+
+.tarjeta:hover{
+transform:translateY(-10px);
+box-shadow:0 15px 30px rgba(0,0,0,0.3);
+}
+
+/* IMÁGENES */
+
+.tarjeta img{
+width:100%;
+height:140px;
+object-fit:contain;
+margin-bottom:10px;
+}
+
+/* PRECIO */
+
+.precio{
+font-size:24px;
+color:#00a651;
+font-weight:bold;
+margin:10px 0;
+}
+
+/* REFERENCIA TIENDA */
+
+.referencia{
+font-size:14px;
+color:#666;
+margin-top:5px;
+}
+
+/* BOTÓN */
+
+button{
+background:linear-gradient(45deg,#ff7e00,#ffb347);
+border:none;
+color:white;
+padding:10px 20px;
+border-radius:8px;
+font-size:15px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+background:linear-gradient(45deg,#ff5e00,#ffa000);
+}
+
+/* COTIZACION */
+
+.cotizacion{
+margin-top:50px;
+background:white;
+padding:25px;
+border-radius:15px;
+max-width:600px;
+margin-left:auto;
+margin-right:auto;
+box-shadow:0 10px 25px rgba(0,0,0,0.25);
+}
+
+.cotizacion h2{
+text-align:center;
+}
+
+ul{
+padding-left:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>🖨️ Cotización de Impresoras para Edson - Angel Berrio</h1>
+
+<div class="contenedor">
+
+<!-- L210 -->
+
+<div class="tarjeta">
+
+<h2>Epson L210</h2>
+
+<img src="https://i.ibb.co/7NYn3NjC/an1.png">
+
+<p class="precio">$450.000</p>
+
+<button onclick="agregar('Epson L210',450000)">
+Agregar
+</button>
+
+</div>
+
+
+<!-- L3110 -->
+
+<div class="tarjeta">
+
+<h2>Epson L3110</h2>
+
+<img src="https://i.ibb.co/yFpfdVVf/an2.png">
+
+<p class="precio">$480.000</p>
+
+<p class="referencia">Precio tienda</p>
+
+<img src="https://i.ibb.co/Nn6D13g0/an4.png">
+
+<button onclick="agregar('Epson L3110',480000)">
+Agregar
+</button>
+
+</div>
+
+
+<!-- L3150 -->
+
+<div class="tarjeta">
+
+<h2>Epson L3150</h2>
+
+<img src="https://i.ibb.co/mrV9pSt8/an3.png">
+
+<p class="precio">$500.000</p>
+
+<button onclick="agregar('Epson L3150',500000)">
+Agregar
+</button>
+
+</div>
+
+</div>
+
+
+<div class="cotizacion">
+
+<h2>🧾 Cotización</h2>
+
+<ul id="lista"></ul>
+
+<h3>Total: $<span id="total">0</span></h3>
+
+</div>
+
+
+<script>
+
+let total = 0
+
+function agregar(nombre, precio){
+
+let lista = document.getElementById("lista")
+
+let item = document.createElement("li")
+
+item.textContent = nombre + " - $" + precio.toLocaleString()
+
+lista.appendChild(item)
+
+total += precio
+
+document.getElementById("total").textContent = total.toLocaleString()
+
+}
+
+</script>
+
+</body>
+</html>
